@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "8cd4edfdcb370865d49f75bee310758b894fdb79cefcbdc68bc5886fae0f5b71",
-      "source": {
-        "revision": "a20795c9d7f74585ae0cb1739c93fb186083845a",
-        "path": "README.md",
-        "sha256": "ec2b69f080aee8ff949c8015998c6d24419bd72d6b36065e49b350ae14a92831",
-        "authors": [
-          "Ethan Yu"
-        ],
-        "locator": "Ethan Yu, OEIS A397619, revision twenty five, lines five and six, first three sentences of the comment, reversal and parity.",
-        "prior_credit": "Ethan Yu gives the reversal argument and the parity argument in the first comment of A397619."
-      },
       "reading": {
         "en": {
           "statement": "Let $a(n)$ count the permutations $(p_1,\\ldots,p_n)$ of $1,\\ldots,n$ such that\n$$p_i p_{i+1}+1\\ \\text{is prime for every }1\\le i<n.$$\nOnly consecutive entries are tested. Count a permutation and its reversal separately if they differ. Include the empty permutation when $n=0$.\n\nFor every $n\\ge 2$ the count $a(n)$ is even. In every valid permutation, two odd entries cannot be adjacent. For odd $n$ every valid permutation alternates between odd and even entries.",
@@ -35,7 +23,43 @@
           "title": "Yu 的素数相邻条件下的反向排列和奇偶性",
           "value": "这条注释同时解释了排列总数的奇偶性和奇数在每个排列中的位置限制。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Sizes zero and one are excluded only from the even count claim. No alternation is required at an even size. Distinctness of the labels is part of the permutation hypothesis.",
+        "correspondence": {
+          "conclusion": "Even count, absence of adjacent odd labels and alternation at odd sizes.",
+          "correspondence": "The list begins at one and contains n successive natural numbers. Each list permutation occurs once since the labels are distinct. IsChain checks each consecutive pair in that order and stops at the last entry. A list of length zero or one passes without any pair test. Filtering and taking the length gives the count. Sizes zero and one are excluded only from the even count claim. No alternation is required at an even size. Distinctness of the labels is part of the permutation hypothesis.",
+          "definitions": "The exclusion of adjacent odd entries applies at every size. Alternation is asserted only at odd sizes.",
+          "hypotheses": "For the count, any size at least two. For the other clauses, a valid permutation at the given size.",
+          "reviewer": "site-review-AgCPueuTIIva-J-QwDuTK6zw0cVaXgA___QAWJ5Jto4",
+          "scope": "Sizes zero and one are excluded only from the even count claim. No alternation is required at an even size. Distinctness of the labels is part of the permutation hypothesis.",
+          "source_statement": "Let $a(n)$ count the permutations $(p_1,\\ldots,p_n)$ of $1,\\ldots,n$ such that\n$$p_i p_{i+1}+1\\ \\text{is prime for every }1\\le i<n.$$\nOnly consecutive entries are tested. Count a permutation and its reversal separately if they differ. Include the empty permutation when $n=0$.\n\nFor every $n\\ge 2$ the count $a(n)$ is even. In every valid permutation, two odd entries cannot be adjacent. For odd $n$ every valid permutation alternates between odd and even entries."
+        },
+        "dependencies": "List permutations of distinct natural numbers, the consecutive pair relation, primality and counting. The parity statement also uses divisibility and remainders.",
+        "domains": "The exclusion of adjacent odd entries applies at every size. Alternation is asserted only at odd sizes.",
+        "evidence": {
+          "audit_sha256": "f5a6bcb54af58c94e4d2ba4befdfef1755a5cc96aaa686511b1b7f8947ea08d1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cea3bf6fc5b7f5c4486ccdc769752f62e93742e5d15dc32ba1d8726e42b5156a"
+        },
+        "nonvacuity": "The size two orders are reversals. Both orders listed before reversal in the example at five alternate.",
+        "preparer": "site-publication-a20795c9d7f74585ae0cb1739c93fb186083845a",
+        "reviewer": "site-review-AgCPueuTIIva-J-QwDuTK6zw0cVaXgA___QAWJ5Jto4",
+        "source_sha256": "ec2b69f080aee8ff949c8015998c6d24419bd72d6b36065e49b350ae14a92831",
+        "target_digest": "8cd4edfdcb370865d49f75bee310758b894fdb79cefcbdc68bc5886fae0f5b71"
+      },
+      "source": {
+        "authors": [
+          "Ethan Yu"
+        ],
+        "locator": "Ethan Yu, OEIS A397619, revision twenty five, lines five and six, first three sentences of the comment, reversal and parity.",
+        "path": "README.md",
+        "prior_credit": "Ethan Yu gives the reversal argument and the parity argument in the first comment of A397619.",
+        "revision": "a20795c9d7f74585ae0cb1739c93fb186083845a",
+        "sha256": "ec2b69f080aee8ff949c8015998c6d24419bd72d6b36065e49b350ae14a92831"
+      },
+      "state": "ready",
+      "target_digest": "8cd4edfdcb370865d49f75bee310758b894fdb79cefcbdc68bc5886fae0f5b71"
     }
   }
 }
