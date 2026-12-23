@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order zero the input list is empty and at order one it is the singleton.",
+      "clause": "labels",
+      "conclusion": "The listing generates the required linear orders over the same vertex set.",
+      "definitions": "The enumerated starting list begins with one and contains each consecutive label once.",
+      "dependencies": "The permutation enumeration for a list of distinct elements has no repeated output.",
+      "hypotheses": "Valid orders are permutations of that list, preserving every label without repetition.",
+      "nonvacuity": "At order three the possible arguments are the six orders of the three labels.",
+      "quantifiers": "Each natural order fixes exactly the positive labels through that order.",
+      "scope_and_credit": "The labels and their convention match the fixed sequence name on line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and singleton lists have no pair to test and pass automatically.",
+      "clause": "test",
+      "conclusion": "A pair is allowed exactly when the shifted product is prime.",
+      "definitions": "Multiply the two positive labels, add one, and test mathematical primality.",
+      "dependencies": "Natural multiplication, addition and primality suffice; the predicate is symmetric.",
+      "hypotheses": "The condition applies to every adjacency in an actually selected linear permutation.",
+      "nonvacuity": "The labels five and two have shifted product eleven, giving an allowed edge.",
+      "quantifiers": "Each neighboring pair of labels is tested in the fixed natural-number domain.",
+      "scope_and_credit": "The test is explicitly written on line five of the fixed revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero and one labels there are no positions with a successor.",
+      "clause": "chain",
+      "conclusion": "A valid order passes each consecutive test and needs no final return edge.",
+      "definitions": "The chain predicate applies to consecutive entries only, without identifying endpoints.",
+      "dependencies": "List chain stores the local relation and does not add a separate cyclic constraint.",
+      "hypotheses": "The list must be an order of the intended labels for the source count.",
+      "nonvacuity": "The first order-five example passes although connecting its final and initial entries would give sixteen.",
+      "quantifiers": "The adjacency test runs throughout the list wherever there is a successor entry.",
+      "scope_and_credit": "The index interval in line five and the example together fix the linear interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order zero the empty order appears once and its test is vacuous.",
+      "clause": "count",
+      "conclusion": "The output is the natural length of the full filtered collection of orders.",
+      "definitions": "The filter retains exactly the orders passing the prime adjacency chain.",
+      "dependencies": "Permutation enumeration and filtering provide the same value as the fixed external count definition.",
+      "hypotheses": "Distinct labels ensure each generated order appears exactly once, including reversals.",
+      "nonvacuity": "At order five the two displayed orders and their distinct reversals are all retained.",
+      "quantifiers": "For every size the count uses the full list of permutations before filtering.",
+      "scope_and_credit": "The count definition is line five and the reversal convention is explicit on line six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero and one there is a fixed order; the lower bound excludes both cases.",
+      "clause": "reversal",
+      "conclusion": "Grouping the valid orders into distinct reversal pairs gives divisibility by two.",
+      "definitions": "Reversal is an involution on the finite valid orders because the adjacency test is symmetric.",
+      "dependencies": "The chain relation is preserved under reversal and distinct endpoint labels exclude fixed points.",
+      "hypotheses": "The two endpoints are distinct when the size is at least two, so no order equals its reversal.",
+      "nonvacuity": "At five the four valid orders form two disjoint reversal pairs, checked directly.",
+      "quantifiers": "The first conjunct applies to every size at least two.",
+      "scope_and_credit": "The first sentence of line six gives the reversal argument and its lower size bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For singletons there is no adjacency, and the universal chain conclusion is vacuous.",
+      "clause": "valid",
+      "conclusion": "The conclusion rules out adjacent odds and yields strict alternation at odd sizes.",
+      "definitions": "The order validity combines the fixed label permutation predicate and the adjacency chain.",
+      "dependencies": "The membership hypotheses guarantee the total numbers of odd and even labels.",
+      "hypotheses": "The claim about local parities uses both distinctness and the prime condition.",
+      "nonvacuity": "The valid order of three has its even label between the two odd labels.",
+      "quantifiers": "The second conjunct addresses every size and every valid order at that size.",
+      "scope_and_credit": "The second and third sentences on line six give the intended validity consequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The potentially exceptional pair of two ones cannot occur in a permutation.",
+      "clause": "odd",
+      "conclusion": "Their product plus one would be even and strictly greater than two, contradicting primality.",
+      "definitions": "An odd pair consists of two labels each leaving remainder one on division by two.",
+      "dependencies": "Prime two is the only even prime, and the membership distinctness eliminates that exception.",
+      "hypotheses": "The positive odd labels are distinct, so their product is at least three.",
+      "nonvacuity": "The labels one and three would give four, which confirms the smallest excluded odd pair.",
+      "quantifiers": "The exclusion applies to each consecutive pair in a valid list of any size.",
+      "scope_and_credit": "The second sentence of line six states precisely this reason.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the assertion has no pairs, and an even size is not included.",
+      "clause": "alternate",
+      "conclusion": "Every gap between consecutive odd labels requires an even label, using up all evens and forcing alternation.",
+      "definitions": "Odd size gives exactly one more odd label than even labels in the positive interval.",
+      "dependencies": "Counting the gaps between successive odd labels uses both full coverage and distinctness.",
+      "hypotheses": "The earlier no-odd-neighbors statement applies along the entire valid permutation.",
+      "nonvacuity": "The legal order of five in the fixed example has odd and even labels strictly alternating.",
+      "quantifiers": "All adjacent pairs must have different parity whenever the total size is odd.",
+      "scope_and_credit": "The third sentence on line six explicitly states the odd-size alternation consequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cea3bf6fc5b7f5c4486ccdc769752f62e93742e5d15dc32ba1d8726e42b5156a",
+  "repository": "lean4human/L4H-20261223-223252-6099-YuPermutationReversalAndParity",
+  "reviewer_operation": "site-review-AgCPueuTIIva-J-QwDuTK6zw0cVaXgA___QAWJ5Jto4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Reversal preserves validity and pairs distinct orders once there are two labels. Two distinct positive odd labels have even shifted product greater than two. At odd size the number of evens equals the number of gaps between successive odds, forcing exactly one even into every gap. The fixed original, the English and Chinese statements, the hypotheses and the complete frozen target were compared and the manuscript and Lean digests match.",
+  "source_digest": "ec2b69f080aee8ff949c8015998c6d24419bd72d6b36065e49b350ae14a92831",
+  "target_id": "proposition"
+}

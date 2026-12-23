@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "permutations p of [n]",
+      "id": "labels",
+      "lean_fragment": "(List.range' 1 n).permutations'",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p(i)*p(i+1) + 1 is prime",
+      "id": "test",
+      "lean_fragment": "(x * y + 1).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all 1 <= i <= n-1",
+      "id": "chain",
+      "lean_fragment": "l.IsChain",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of permutations",
+      "id": "count",
+      "lean_fragment": "filter (fun l => decide (yuAdjacent l))).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is even for n>=2",
+      "id": "reversal",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → 2 ∣ yuCount n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "permutations p of [n]",
+      "id": "valid",
+      "lean_fragment": "l.Perm (List.range' 1 n) → yuAdjacent l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "No two odd numbers can be adjacent",
+      "id": "odd",
+      "lean_fragment": "l.IsChain (fun x y => ¬ (x % 2 = 1 ∧ y % 2 = 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for odd n the permutation alternates parity",
+      "id": "alternate",
+      "lean_fragment": "n % 2 = 1 → l.IsChain (fun x y => x % 2 ≠ y % 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a20795c9d7f74585ae0cb1739c93fb186083845a",
+  "reading": {
+    "en": {
+      "contribution": "The comment explains both the parity of the total and the placement of odd labels within each order.",
+      "credit": "Ethan Yu gives the reversal argument and the parity argument in the first comment of A397619.",
+      "motivation": "What features of a valid order can be read off before counting all the orders?",
+      "statement": "Let $a(n)$ count the permutations $(p_1,\\ldots,p_n)$ of $1,\\ldots,n$ such that\n$$p_i p_{i+1}+1\\ \\text{is prime for every }1\\le i<n.$$\nOnly consecutive entries are tested. Count a permutation and its reversal separately if they differ. Include the empty permutation when $n=0$.\n\nFor every $n\\ge 2$ the count $a(n)$ is even. In every valid permutation, two odd entries cannot be adjacent. For odd $n$ every valid permutation alternates between odd and even entries.",
+      "title": "Reversal and parity in Yu’s permutations with prime adjacency tests"
+    },
+    "zh": {
+      "contribution": "这条注释同时解释了排列总数的奇偶性和奇数在每个排列中的位置限制。",
+      "credit": "Ethan Yu 在 A397619 的第一条注释中给出了反向配对和奇偶性的论证。",
+      "motivation": "在列出全部合格排列之前，哪些特征可以先确定？",
+      "statement": "把 $1,\\ldots,n$ 排成一行，记满足下列条件的排列 $(p_1,\\ldots,p_n)$ 的个数为 $a(n)$。对每个 $1\\le i<n$，数 $p_i p_{i+1}+1$ 都是素数。只检查相邻两项，不连接首尾。一个排列与它的反向排列若不同，就分别计数。$n=0$ 时计入空排列。\n\n对每个 $n\\ge2$，$a(n)$ 都是偶数。在任何合格排列中，两个奇数不能相邻。若 $n$ 是奇数，则合格排列中的元素必定奇偶交替。",
+      "title": "Yu 的素数相邻条件下的反向排列和奇偶性"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-223252-6099-YuPermutationReversalAndParity",
+  "review_scope": {
+    "boundary_cases": "Sizes zero and one are excluded only from the even count claim. No alternation is required at an even size. Distinctness of the labels is part of the permutation hypothesis.",
+    "correspondence": {
+      "conclusion": "Even count, absence of adjacent odd labels and alternation at odd sizes.",
+      "correspondence": "The list begins at one and contains n successive natural numbers. Each list permutation occurs once since the labels are distinct. IsChain checks each consecutive pair in that order and stops at the last entry. A list of length zero or one passes without any pair test. Filtering and taking the length gives the count. Sizes zero and one are excluded only from the even count claim. No alternation is required at an even size. Distinctness of the labels is part of the permutation hypothesis.",
+      "definitions": "The exclusion of adjacent odd entries applies at every size. Alternation is asserted only at odd sizes.",
+      "hypotheses": "For the count, any size at least two. For the other clauses, a valid permutation at the given size.",
+      "reviewer": "site-review-AgCPueuTIIva-J-QwDuTK6zw0cVaXgA___QAWJ5Jto4",
+      "scope": "Sizes zero and one are excluded only from the even count claim. No alternation is required at an even size. Distinctness of the labels is part of the permutation hypothesis.",
+      "source_statement": "Let $a(n)$ count the permutations $(p_1,\\ldots,p_n)$ of $1,\\ldots,n$ such that\n$$p_i p_{i+1}+1\\ \\text{is prime for every }1\\le i<n.$$\nOnly consecutive entries are tested. Count a permutation and its reversal separately if they differ. Include the empty permutation when $n=0$.\n\nFor every $n\\ge 2$ the count $a(n)$ is even. In every valid permutation, two odd entries cannot be adjacent. For odd $n$ every valid permutation alternates between odd and even entries."
+    },
+    "dependencies": "List permutations of distinct natural numbers, the consecutive pair relation, primality and counting. The parity statement also uses divisibility and remainders.",
+    "domains": "The exclusion of adjacent odd entries applies at every size. Alternation is asserted only at odd sizes.",
+    "nonvacuity": "The size two orders are reversals. Both orders listed before reversal in the example at five alternate.",
+    "preparer": "site-publication-a20795c9d7f74585ae0cb1739c93fb186083845a",
+    "reviewer": "site-review-AgCPueuTIIva-J-QwDuTK6zw0cVaXgA___QAWJ5Jto4",
+    "source_sha256": "ec2b69f080aee8ff949c8015998c6d24419bd72d6b36065e49b350ae14a92831",
+    "target_digest": "8cd4edfdcb370865d49f75bee310758b894fdb79cefcbdc68bc5886fae0f5b71"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ethan Yu"
+    ],
+    "locator": "Ethan Yu, OEIS A397619, revision twenty five, lines five and six, first three sentences of the comment, reversal and parity.",
+    "path": "README.md",
+    "prior_credit": "Ethan Yu gives the reversal argument and the parity argument in the first comment of A397619.",
+    "revision": "a20795c9d7f74585ae0cb1739c93fb186083845a",
+    "sha256": "ec2b69f080aee8ff949c8015998c6d24419bd72d6b36065e49b350ae14a92831"
+  },
+  "source_digest": "ec2b69f080aee8ff949c8015998c6d24419bd72d6b36065e49b350ae14a92831",
+  "sources": {
+    "README.md": {
+      "sha256": "ec2b69f080aee8ff949c8015998c6d24419bd72d6b36065e49b350ae14a92831"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Permutation\nimport Mathlib.Data.List.Chain\nimport Mathlib.Data.Nat.Prime.Defs\n\ndef yuAdjacent (l : List ℕ) : Prop :=\n  l.IsChain (fun x y => (x * y + 1).Prime)\n\nopen scoped Classical\n\nnoncomputable def yuCount (n : ℕ) : ℕ :=\n  (((List.range' 1 n).permutations').filter (fun l => decide (yuAdjacent l))).length\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 2 ≤ n → 2 ∣ yuCount n) ∧\n  (∀ (n : ℕ) (l : List ℕ), l.Perm (List.range' 1 n) → yuAdjacent l →\n    l.IsChain (fun x y => ¬ (x % 2 = 1 ∧ y % 2 = 1)) ∧\n    (n % 2 = 1 → l.IsChain (fun x y => x % 2 ≠ y % 2)))\n",
+    "state": "preparing",
+    "target_digest": "8cd4edfdcb370865d49f75bee310758b894fdb79cefcbdc68bc5886fae0f5b71"
+  },
+  "target_id": "proposition"
+}
